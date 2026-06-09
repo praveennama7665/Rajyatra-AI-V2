@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Pricing Plans — RajYatra AI{% endblock %}
+{% block content %}
+<div class="page">
+  <section class="sec" style="background:linear-gradient(135deg,var(--cream),var(--gold-pale))">
+    <div class="wrap">
+      <div class="sec-head fade-up"><span class="kicker">💎 Transparent Pricing</span><h1>Choose Your <em style="color:var(--gold)">Plan</em></h1><p>Start free, upgrade anytime. No hidden charges, no auto-renewal!</p></div>
+      <div class="price-g fade-up">
+        <div class="price-c">
+          <div style="font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:9px">🆓 Free Forever</div>
+          <div style="font-family:var(--f-display);font-size:1.35rem;font-weight:700;margin-bottom:3px">Explorer</div>
+          <div style="margin:18px 0"><span style="font-family:var(--f-display);font-size:2.3rem;font-weight:700;color:var(--muted)">₹0</span><span class="muted">/always</span></div>
+          <p class="muted" style="font-size:.84rem;margin-bottom:18px">Perfect for first-time Rajasthan visitors!</p>
+          <div style="margin-bottom:24px">{% for f,ok in [("5 AI conversations/day",True),("Famous places directory",True),("Basic city guides",True),("View guide profiles",True),("1 hidden gem upload/month",True),("Hidden gems access",False),("Downloadable itineraries",False),("Priority guide booking",False)] %}<div style="display:flex;align-items:flex-start;gap:7px;font-size:.84rem;margin-bottom:8px"><span style="color:{{'var(--green)' if ok else 'var(--muted)'}};flex-shrink:0">{{'✓' if ok else '✗'}}</span><span {{"" if ok else "style='color:var(--muted)'"}}="">{{ f }}</span></div>{% endfor %}</div>
+          <a href="/auth" class="btn btn-outline btn-full">Get Started Free</a>
+        </div>
+        <div class="price-c feat">
+          <div class="price-pop">Most Popular</div>
+          <div style="font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--orange);margin-bottom:9px">🎓 Student Special</div>
+          <div style="font-family:var(--f-display);font-size:1.35rem;font-weight:700;margin-bottom:3px">Yatri</div>
+          <div style="margin:18px 0"><span style="font-family:var(--f-display);font-size:2.3rem;font-weight:700;color:var(--orange)">₹99</span><span class="muted">/month</span></div>
+          <p class="muted" style="font-size:.84rem;margin-bottom:18px">Maximum features at minimum cost!</p>
+          <div style="margin-bottom:24px">{% for f in ["Unlimited AI conversations","Hidden gems — full access","Downloadable PDF itineraries","Priority guide booking","Community badge & profile","Unlimited hidden gem uploads"] %}<div style="display:flex;align-items:flex-start;gap:7px;font-size:.84rem;margin-bottom:8px"><span style="color:var(--green);flex-shrink:0">✓</span>{{ f }}</div>{% endfor %}</div>
+          <button class="btn btn-primary btn-full" data-plan="student" onclick="initiatePurchase('student')">🎓 Get Student Plan</button>
+          <div style="text-align:center;font-size:.74rem;color:var(--muted);margin-top:9px">No auto-renewal • Cancel anytime</div>
+        </div>
+        <div class="price-c">
+          <div style="font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--gold);margin-bottom:9px">⭐ Best Value</div>
+          <div style="font-family:var(--f-display);font-size:1.35rem;font-weight:700;margin-bottom:3px">Maharaja</div>
+          <div style="margin:18px 0"><span style="font-family:var(--f-display);font-size:2.3rem;font-weight:700;color:var(--gold)">₹299</span><span class="muted">/month</span></div>
+          <p class="muted" style="font-size:.84rem;margin-bottom:18px">Ultimate Rajasthan experience — every feature unlocked!</p>
+          <div style="margin-bottom:24px">{% for f in ["All Yatri features included","Offline maps & saved places","Dedicated WhatsApp support","Early access to new features","Maharaja community badge","10% discount on guide bookings","Custom trip reports","Festival alerts & priority access"] %}<div style="display:flex;align-items:flex-start;gap:7px;font-size:.84rem;margin-bottom:8px"><span style="color:var(--green);flex-shrink:0">✓</span>{{ f }}</div>{% endfor %}</div>
+          <button class="btn btn-gold btn-full" data-plan="regular" onclick="initiatePurchase('regular')">👑 Get Maharaja Plan</button>
+          <div style="text-align:center;font-size:.74rem;color:var(--muted);margin-top:9px">No auto-renewal • Cancel anytime</div>
+        </div>
+      </div>
+      <div style="background:white;border-radius:var(--r);padding:26px;max-width:600px;margin:32px auto 0;text-align:center" class="fade-up">
+        <h3 style="margin-bottom:18px">🔐 100% Secure Payment</h3>
+        <div class="g-3" style="gap:13px">
+          {% for ico,title,sub in [("🔒","SSL Encrypted","256-bit security"),("💳","Razorpay","India's #1 gateway"),("🔄","7-Day Refund","No questions asked")] %}
+          <div><div style="font-size:1.7rem;margin-bottom:6px">{{ ico }}</div><div style="font-weight:700;font-size:.84rem">{{ title }}</div><div class="muted" style="font-size:.76rem">{{ sub }}</div></div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+{% block extra_js %}<script src="https://checkout.razorpay.com/v1/checkout.js"></script>{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Become a Guide — RajYatra AI{% endblock %}
+{% block content %}
+<div class="page">
+  <section style="background:linear-gradient(135deg,var(--cream),var(--gold-pale));padding:56px 0 36px">
+    <div class="wrap-md">
+      <div class="sec-head fade-up"><span class="kicker">🎯 Join Our Network</span><h1>Become a <em style="color:var(--gold)">Verified Guide</em></h1><p>Share your love for Rajasthan, earn money, and help travelers discover the real India. Apply in 2 minutes!</p></div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap-md">
+      <div class="g-2 fade-up mb-32" style="gap:18px">
+        {% for ico,title,desc in [("💰","Set Your Own Price","You decide your daily rate. No negotiation pressure."),("📅","Control Your Schedule","Accept or reject bookings as per your availability."),("✅","Get Verified Badge","Pay subscription + request verification = ✅ badge + more bookings."),("📱","Direct Contact","Accepted tourists get your phone number directly.")] %}
+        <div style="background:white;border-radius:var(--r);padding:20px;border:1px solid var(--light);display:flex;gap:13px;box-shadow:var(--sh-sm)">
+          <div style="font-size:1.7rem;flex-shrink:0">{{ ico }}</div>
+          <div><h4 style="margin-bottom:5px">{{ title }}</h4><p style="font-size:.84rem;color:var(--muted)">{{ desc }}</p></div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div style="background:var(--blue-pale);border:1px solid var(--blue);border-radius:var(--r-sm);padding:14px;margin-bottom:24px" class="fade-up">
+        <div style="font-weight:700;color:var(--blue);margin-bottom:7px">📋 How Verification Works</div>
+        <div style="font-size:.84rem;color:var(--dark);line-height:1.9">
+          1️⃣ Submit this application → Admin reviews (24-48 hrs)<br>
+          2️⃣ If approved → Your guide profile is created<br>
+          3️⃣ Purchase a subscription plan (Student ₹99 or Regular ₹299)<br>
+          4️⃣ Send a Verification Request from your Guide Portal<br>
+          5️⃣ Admin reviews payment proof → Grants ✅ Verified Badge
+        </div>
+      </div>
+
+      <div style="background:white;border-radius:var(--r-lg);padding:32px;box-shadow:var(--sh-sm)">
+        <h3 style="margin-bottom:20px">📝 Guide Application Form</h3>
+        <form id="guide-app-form">
+          <div class="g-2" style="gap:14px">
+            <div class="fg"><label class="fl">Full Name *</label><input type="text" name="gname" class="fc" placeholder="Your full name" required></div>
+            <div class="fg"><label class="fl">Phone Number *</label><input type="tel" name="phone" class="fc" placeholder="+91 XXXXX XXXXX" required></div>
+            <div class="fg"><label class="fl">Email *</label><input type="email" name="email" class="fc" placeholder="your@email.com" required></div>
+            <div class="fg"><label class="fl">Expert City *</label><select id="guide-city" name="city" class="fc" required><option value="">Select your city</option></select></div>
+            <div class="fg"><label class="fl">Years of Experience *</label><input type="number" name="exp" class="fc" value="2" min="0" max="50" required></div>
+            <div class="fg"><label class="fl">Price Per Day (₹) *</label><input type="number" name="price" class="fc" value="1500" min="500" step="100" required></div>
+          </div>
+          <div class="fg"><label class="fl">Languages Spoken * (comma separated)</label><input type="text" name="langs" class="fc" placeholder="Hindi, English, Rajasthani, French" required></div>
+          <div class="fg"><label class="fl">Bio / About You *</label><textarea name="bio" class="fc" rows="4" placeholder="Tell travelers about yourself, your expertise, and what makes your tours special..." required></textarea><div class="fh">Minimum 100 characters. Good bio = more bookings!</div></div>
+          <button type="submit" class="btn btn-primary btn-full btn-lg">🎯 Submit Application</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

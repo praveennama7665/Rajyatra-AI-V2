@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}Login / Register — RajYatra AI{% endblock %}
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block content %}
+<div class="auth-page">
+  <div class="auth-vis">
+    <div class="auth-vis-bg" style="background-image:url('https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?w=1280&q=80&auto=format')"></div>
+    <div class="auth-vis-body">
+      <div>
+        <a href="/" style="display:inline-flex;align-items:center;gap:10px;color:white;margin-bottom:36px;text-decoration:none">
+          <div class="nav-logo-ico">🏰</div>
+          <div><div class="nav-logo-txt" style="color:white">RajYatra AI</div><span class="nav-logo-sub">Padharo Mhare Des</span></div>
+        </a>
+        <h2 style="color:white;font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:16px;line-height:1.1">Start Your<br>Rajasthan Journey<br>Today!</h2>
+        <p style="color:rgba(255,255,255,.85);line-height:1.8;margin-bottom:32px">Free account — AI travel planning, hidden gems, and verified local guides.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:13px">
+        {% for ico,txt in [("🤖","AI Guide 24/7 — Ask anything in English"),("💎","Hidden gems only community members see"),("✅","Government-verified local guides"),("🎯","Apply to become a guide yourself")] %}
+        <div style="display:flex;align-items:center;gap:13px">
+          <div style="width:40px;height:40px;background:rgba(255,255,255,.18);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.15rem;flex-shrink:0">{{ ico }}</div>
+          <div style="color:rgba(255,255,255,.92);font-size:.88rem;font-weight:500">{{ txt }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <div class="auth-form">
+    <div style="max-width:400px;width:100%;margin:0 auto">
+      <div class="auth-tabs">
+        <div class="auth-tab active" id="tab-login">🔑 Login</div>
+        <div class="auth-tab" id="tab-reg">✨ Register</div>
+      </div>
+
+      <!-- LOGIN -->
+      <div class="auth-panel active" id="login-panel">
+        <h3 style="margin-bottom:5px">Welcome Back!</h3>
+        <p class="muted" style="margin-bottom:20px">Login to your RajYatra account</p>
+        <a href="/auth/google" class="google-btn"><img src="https://www.google.com/favicon.ico" style="width:17px"> Continue with Google</a>
+        <div class="auth-div">or login with email</div>
+        <form id="login-form" novalidate>
+          <div class="fg"><label class="fl">Email Address</label><input type="email" name="email" class="fc" placeholder="you@email.com" required autocomplete="email"></div>
+          <div class="fg"><label class="fl">Password</label><div class="pw-wrap"><input type="password" name="password" class="fc" placeholder="••••••••" required autocomplete="current-password"><span class="pw-eye">👁️</span></div></div>
+          <div style="text-align:right;margin-bottom:16px"><a href="#" id="show-forgot" style="color:var(--orange);font-size:.82rem;font-weight:500">Forgot password?</a></div>
+          <button type="submit" class="btn btn-primary btn-full btn-lg">🔑 Login</button>
+        </form>
+        <p class="tc mt-16 muted">No account? <a href="#" id="show-reg" style="color:var(--orange);font-weight:600">Register →</a></p>
+      </div>
+
+      <!-- REGISTER -->
+      <div class="auth-panel" id="reg-panel">
+        <h3 style="margin-bottom:5px">Create Account</h3>
+        <p class="muted" style="margin-bottom:20px">Join RajYatra — completely free!</p>
+        <a href="/auth/google" class="google-btn"><img src="https://www.google.com/favicon.ico" style="width:17px"> Continue with Google</a>
+        <div class="auth-div">or register with email</div>
+        <form id="reg-form" novalidate>
+          <div class="fg"><label class="fl">Full Name</label><input type="text" name="uname" class="fc" placeholder="Your full name" required autocomplete="name"></div>
+          <div class="fg"><label class="fl">Email Address</label><input type="email" name="email" class="fc" placeholder="you@email.com" required autocomplete="email"></div>
+          <div class="fg"><label class="fl">Phone (optional)</label><input type="tel" name="phone" class="fc" placeholder="+91 XXXXX XXXXX" autocomplete="tel"></div>
+          <div class="fg"><label class="fl">Password</label><div class="pw-wrap"><input type="password" name="pw" class="fc" placeholder="Min. 8 characters" required autocomplete="new-password"><span class="pw-eye">👁️</span></div></div>
+          <div class="fg"><label class="fl">Confirm Password</label><div class="pw-wrap"><input type="password" name="cpw" class="fc" placeholder="Repeat password" required><span class="pw-eye">👁️</span></div></div>
+          <div style="display:flex;align-items:flex-start;gap:9px;margin-bottom:16px"><input type="checkbox" required style="margin-top:3px;accent-color:var(--orange)"><span style="font-size:.8rem;color:var(--muted)">I agree to the <a href="#" style="color:var(--orange)">Terms</a> and <a href="#" style="color:var(--orange)">Privacy Policy</a></span></div>
+          <button type="submit" class="btn btn-primary btn-full btn-lg">🚀 Create Account</button>
+        </form>
+        <p class="tc mt-16 muted">Have an account? <a href="#" id="show-login" style="color:var(--orange);font-weight:600">Login →</a></p>
+      </div>
+
+      <!-- OTP VERIFY -->
+      <div class="auth-panel" id="otp-panel">
+        <div class="tc" style="margin-bottom:22px"><div style="font-size:2.6rem;margin-bottom:10px">📬</div><h3 style="margin-bottom:7px">Verify Your Email</h3><p class="muted">Enter the 6-digit OTP sent to</p><p style="font-weight:600;color:var(--orange);font-size:.88rem;margin-top:5px" id="otp-hint"></p></div>
+        <form id="otp-form" novalidate>
+          <div class="otp-row"><input type="text" class="otp-box reg-otp" maxlength="1" inputmode="numeric"><input type="text" class="otp-box reg-otp" maxlength="1" inputmode="numeric"><input type="text" class="otp-box reg-otp" maxlength="1" inputmode="numeric"><input type="text" class="otp-box reg-otp" maxlength="1" inputmode="numeric"><input type="text" class="otp-box reg-otp" maxlength="1" inputmode="numeric"><input type="text" class="otp-box reg-otp" maxlength="1" inputmode="numeric"></div>
+          <div class="otp-timer">Expires in: <span class="cd" id="otp-cd">10:00</span> &nbsp;•&nbsp; <span id="otp-resend" style="display:none;color:var(--orange);cursor:pointer">Resend</span></div>
+          <button type="submit" class="btn btn-primary btn-full btn-lg mt-24">✅ Verify & Continue</button>
+        </form>
+        <p class="tc mt-16 muted"><a href="#" class="back-login" style="color:var(--orange)">← Back to Login</a></p>
+      </div>
+
+      <!-- FORGOT -->
+      <div class="auth-panel" id="forgot-panel">
+        <div class="tc" style="margin-bottom:22px"><div style="font-size:2.6rem;margin-bottom:10px">🔐</div><h3 style="margin-bottom:7px">Reset Password</h3><p class="muted">We'll send an OTP to your registered email</p></div>
+        <form id="forgot-form" novalidate>
+          <div class="fg"><label class="fl">Registered Email</label><input type="email" name="fe" class="fc" placeholder="you@email.com" required autocomplete="email"></div>
+          <button type="submit" class="btn btn-primary btn-full btn-lg">📬 Send OTP</button>
+        </form>
+        <p class="tc mt-16 muted"><a href="#" class="back-login" style="color:var(--orange)">← Back to Login</a></p>
+      </div>
+
+      <!-- VERIFY RESET OTP -->
+      <div class="auth-panel" id="vr-panel">
+        <div class="tc" style="margin-bottom:22px"><div style="font-size:2.6rem;margin-bottom:10px">🔢</div><h3 style="margin-bottom:7px">Enter Reset OTP</h3><p class="muted">OTP sent to</p><p style="font-weight:600;color:var(--orange);font-size:.88rem;margin-top:5px" id="reset-hint"></p></div>
+        <form id="vr-form" novalidate>
+          <div class="otp-row"><input type="text" class="otp-box reset-otp" maxlength="1" inputmode="numeric"><input type="text" class="otp-box reset-otp" maxlength="1" inputmode="numeric"><input type="text" class="otp-box reset-otp" maxlength="1" inputmode="numeric"><input type="text" class="otp-box reset-otp" maxlength="1" inputmode="numeric"><input type="text" class="otp-box reset-otp" maxlength="1" inputmode="numeric"><input type="text" class="otp-box reset-otp" maxlength="1" inputmode="numeric"></div>
+          <div class="otp-timer">Expires in: <span class="cd" id="vr-cd">10:00</span></div>
+          <button type="submit" class="btn btn-primary btn-full btn-lg mt-24">✅ Verify OTP</button>
+        </form>
+      </div>
+
+      <!-- RESET PW -->
+      <div class="auth-panel" id="reset-panel">
+        <div class="tc" style="margin-bottom:22px"><div style="font-size:2.6rem;margin-bottom:10px">🔑</div><h3 style="margin-bottom:7px">Set New Password</h3><p class="muted">Choose a strong password</p></div>
+        <form id="reset-form" novalidate>
+          <div class="fg"><label class="fl">New Password</label><div class="pw-wrap"><input type="password" name="npw" class="fc" placeholder="Min. 8 characters" required><span class="pw-eye">👁️</span></div></div>
+          <div class="fg"><label class="fl">Confirm Password</label><div class="pw-wrap"><input type="password" name="cpw" class="fc" placeholder="Repeat password" required><span class="pw-eye">👁️</span></div></div>
+          <button type="submit" class="btn btn-primary btn-full btn-lg">🔄 Reset Password</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="tw"></div>
+{% endblock %}

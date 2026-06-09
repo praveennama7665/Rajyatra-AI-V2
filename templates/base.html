@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RajYatra AI — Rajasthan's AI-Powered Smart Tourism Platform">
+  <title>{% block title %}RajYatra AI{% endblock %}</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏰</text></svg>">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-in">
+    <a href="/" class="nav-logo">
+      <div class="nav-logo-ico">🏰</div>
+      <div>
+        <div class="nav-logo-txt">Raj<span>Yatra</span> AI</div>
+        <span class="nav-logo-sub">Padharo Mhare Des 🙏</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="/" class="nav-a">🏠 Home</a>
+      <a href="/explore" class="nav-a">🗺️ Explore</a>
+      <a href="/guides" class="nav-a">👤 Guides</a>
+      <a href="/ai-assistant" class="nav-a">🤖 AI Guide</a>
+      <a href="/pricing" class="nav-a">💎 Plans</a>
+      <a href="/upload" class="nav-a">📸 Upload</a>
+      <a href="/become-guide" class="nav-a">🎯 Become Guide</a>
+      <a href="/guide-portal" class="nav-a guide-only" style="display:none">🧭 My Portal</a>
+      <a href="/admin" class="nav-a admin-only" style="display:none">⚙️ Admin</a>
+      <a href="/super-admin" class="nav-a sa-only" style="display:none">🔐 Super</a>
+    </div>
+    <div class="nav-actions">
+      <a href="/auth" class="btn btn-primary btn-sm nav-login-btn">Login / Register</a>
+      <div class="nav-user fca gap-8" style="display:none">
+        <span class="muted" style="font-size:.8rem;white-space:nowrap">Hi, <strong style="color:var(--orange)" class="nav-user-name"></strong></span>
+        <a href="/profile"><img src="" alt="Profile" class="nav-ava" id="nav-ava" onerror="this.src='https://ui-avatars.com/api/?name=User&background=E65A28&color=fff&size=80'"></a>
+        <button class="btn btn-ghost btn-sm" onclick="logout()">Logout</button>
+      </div>
+      <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="mob-ov"></div>
+<nav class="mob-nav">
+  <div class="mob-head">
+    <a href="/" style="display:flex;align-items:center;gap:8px;text-decoration:none">
+      <div class="nav-logo-ico" style="width:30px;height:30px;font-size:.95rem">🏰</div>
+      <span style="font-family:var(--f-display);font-weight:700;color:var(--ink)">RajYatra AI</span>
+    </a>
+    <button class="mob-close" aria-label="Close">✕</button>
+  </div>
+  <div class="mob-section">Explore</div>
+  <a href="/" class="mob-a">🏠 Home</a>
+  <a href="/explore" class="mob-a">🗺️ Explore Rajasthan</a>
+  <a href="/guides" class="mob-a">👤 Verified Guides</a>
+  <a href="/ai-assistant" class="mob-a">🤖 AI Assistant</a>
+  <a href="/become-guide" class="mob-a">🎯 Become a Guide</a>
+  <div class="mob-section">Account</div>
+  <a href="/profile" class="mob-a">👤 My Profile</a>
+  <a href="/pricing" class="mob-a">💎 Pricing Plans</a>
+  <a href="/upload" class="mob-a">📸 Upload Hidden Gem</a>
+  <a href="/guide-portal" class="mob-a guide-only" style="display:none">🧭 Guide Portal</a>
+  <a href="/admin" class="mob-a admin-only" style="display:none">⚙️ Admin Dashboard</a>
+  <a href="/super-admin" class="mob-a sa-only" style="display:none">🔐 Super Admin</a>
+  <div style="margin-top:auto;padding-top:16px;border-top:1px solid var(--light)">
+    <a href="/auth" class="btn btn-primary btn-full">Login / Register</a>
+  </div>
+</nav>
+
+{% block content %}{% endblock %}
+
+<footer>
+  <div class="wrap">
+    <div class="ft-g">
+      <div>
+        <div class="fca gap-10" style="margin-bottom:12px">
+          <div class="nav-logo-ico">🏰</div>
+          <div style="font-family:var(--f-display);font-weight:700;font-size:1.1rem;color:white">RajYatra AI</div>
+        </div>
+        <p style="color:rgba(255,255,255,.56);font-size:.83rem;line-height:1.8;margin-bottom:12px;max-width:270px">Rajasthan's AI-powered tourism platform. Verified guides, hidden gems, authentic cultural experiences.</p>
+        <div style="font-family:var(--f-accent);color:var(--gold);font-size:.95rem">Padharo Mhare Des ♡</div>
+      </div>
+      <div>
+        <div class="ft-col-t">Explore</div>
+        <a href="/explore?city=Jaipur" class="ft-a">🏰 Jaipur — Pink City</a>
+        <a href="/explore?city=Jodhpur" class="ft-a">💙 Jodhpur — Blue City</a>
+        <a href="/explore?city=Udaipur" class="ft-a">🌊 Udaipur — Lake City</a>
+        <a href="/explore?city=Jaisalmer" class="ft-a">🏜️ Jaisalmer — Golden City</a>
+        <a href="/explore?city=Pushkar" class="ft-a">🕌 Pushkar — Holy City</a>
+      </div>
+      <div>
+        <div class="ft-col-t">Platform</div>
+        <a href="/guides" class="ft-a">Verified Guides</a>
+        <a href="/ai-assistant" class="ft-a">AI Assistant</a>
+        <a href="/become-guide" class="ft-a">Become a Guide</a>
+        <a href="/pricing" class="ft-a">Pricing Plans</a>
+        <a href="/upload" class="ft-a">Upload Hidden Gem</a>
+      </div>
+      <div>
+        <div class="ft-col-t">Contact</div>
+        <a href="mailto:hello@rajyatra.in" class="ft-a">📧 hello@rajyatra.in</a>
+        <a href="#" class="ft-a">📸 Instagram</a>
+        <a href="#" class="ft-a">🐦 Twitter / X</a>
+        <a href="#" class="ft-a">📘 Facebook</a>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <div class="ft-copy">© 2025 RajYatra AI • Made with ❤️ in Rajasthan, India</div>
+      <div style="font-family:var(--f-accent);color:var(--gold);font-size:.9rem">खम्मा घणी 🙏</div>
+    </div>
+  </div>
+</footer>
+
+<div id="tw"></div>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

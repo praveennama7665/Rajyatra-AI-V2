@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Guide Portal — RajYatra AI{% endblock %}
+{% block content %}
+<div class="page">
+<div class="portal-layout">
+  <aside class="portal-sb">
+    <div style="margin-bottom:18px;padding:12px;background:var(--orange-pale);border-radius:var(--r-sm);border:1px solid rgba(230,90,40,.2)">
+      <div style="font-family:var(--f-display);font-weight:700;font-size:1rem;color:var(--orange)">🧭 Guide Portal</div>
+      <div class="muted" style="font-size:.76rem" id="gp-name">Loading...</div>
+      <div style="margin-top:6px" id="gp-verify-badge"></div>
+    </div>
+    <div class="portal-nav active" data-p="overview">📊 Overview</div>
+    <div class="portal-nav" data-p="bookings">📅 Bookings</div>
+    <div class="portal-nav" data-p="verification">✅ Get Verified</div>
+    <div class="portal-nav" data-p="earnings">💰 Earnings</div>
+    <hr style="border:none;border-top:1px solid var(--light);margin:12px 0">
+    <a href="/profile" class="portal-nav" style="text-decoration:none">👤 My Profile</a>
+    <a href="/guides" class="portal-nav" style="text-decoration:none">👥 All Guides</a>
+    <div class="portal-nav" onclick="logout()">🚪 Logout</div>
+  </aside>
+
+  <main class="portal-content">
+
+    <!-- OVERVIEW -->
+    <div class="portal-panel active" id="gp-overview">
+      <div class="admin-panel-head"><h2>📊 Your Dashboard</h2><p class="muted">Welcome to your guide portal!</p></div>
+      <div class="stat-g">
+        <div class="stat-c"><div class="stat-ico si-o">⭐</div><div><div class="stat-num" id="gp-rating">—</div><div class="stat-lbl">Rating</div></div></div>
+        <div class="stat-c"><div class="stat-ico si-g">💰</div><div><div class="stat-num" id="gp-revenue">—</div><div class="stat-lbl">Total Earned</div></div></div>
+        <div class="stat-c"><div class="stat-ico si-b">💳</div><div><div class="stat-num" id="gp-commission">—</div><div class="stat-lbl">Commission Rate</div></div></div>
+        <div class="stat-c"><div class="stat-ico si-gr">💵</div><div><div class="stat-num" id="gp-price">—</div><div class="stat-lbl">Your Daily Rate</div></div></div>
+      </div>
+      <div class="g-2" style="gap:18px">
+        <div class="admin-card"><div class="admin-card-head"><h4>📍 Your Guide Info</h4></div><div class="admin-card-body"><div style="font-size:.875rem;color:var(--dark);line-height:2.2"><div><span class="muted">Name:</span> <strong id="gp-name2">—</strong></div><div><span class="muted">City:</span> <span id="gp-city">—</span></div><div><span class="muted">Status:</span> <span id="gp-verify-badge2"></span></div></div></div></div>
+        <div class="admin-card"><div class="admin-card-head"><h4>⚡ Quick Actions</h4></div><div class="admin-card-body"><div style="display:flex;flex-direction:column;gap:9px"><button class="btn btn-primary" onclick="document.querySelector('[data-p=bookings]').click()">📅 View My Bookings</button><button class="btn btn-outline" onclick="document.querySelector('[data-p=verification]').click()">✅ Get Verified</button><a href="/guides" class="btn btn-ghost">👥 View My Public Profile</a></div></div></div>
+      </div>
+    </div>
+
+    <!-- BOOKINGS -->
+    <div class="portal-panel" id="gp-bookings">
+      <div class="admin-panel-head fcb flex-wrap gap-12">
+        <div><h2>📅 My Bookings</h2><p class="muted">Accept or reject tourist booking requests</p></div>
+        <div class="fca gap-8">
+          <select id="bk-status-filter" class="fc" style="width:150px">
+            <option value="all">All Bookings</option>
+            <option value="pending">⏳ Pending</option>
+            <option value="confirmed">✅ Confirmed</option>
+            <option value="rejected">❌ Rejected</option>
+          </select>
+          <button class="btn btn-outline btn-sm" onclick="loadGuideBookings(document.getElementById('bk-status-filter').value)">🔄 Refresh</button>
+        </div>
+      </div>
+      <div style="background:var(--blue-pale);border:1px solid var(--blue);border-radius:var(--r-sm);padding:11px;margin-bottom:18px;font-size:.82rem;color:var(--blue)">ℹ️ When you <strong>Accept</strong> a booking, the tourist automatically receives your phone number and email to contact you.</div>
+      <div id="guide-bookings-list"><div style="text-align:center;padding:32px;color:var(--muted)">Loading bookings...</div></div>
+    </div>
+
+    <!-- VERIFICATION -->
+    <div class="portal-panel" id="gp-verification">
+      <div class="admin-panel-head"><h2>✅ Get Verified Badge</h2><p class="muted">Verified guides get 3x more bookings!</p></div>
+      <div id="vr-section"><div style="text-align:center;padding:32px;color:var(--muted)">Loading...</div></div>
+    </div>
+
+    <!-- EARNINGS -->
+    <div class="portal-panel" id="gp-earnings">
+      <div class="admin-panel-head"><h2>💰 Earnings Overview</h2><p class="muted">Track your revenue and commission</p></div>
+      <div class="stat-g">
+        <div class="stat-c"><div class="stat-ico si-g">💰</div><div><div class="stat-num" id="gp-rev2">—</div><div class="stat-lbl">Total Revenue</div></div></div>
+        <div class="stat-c"><div class="stat-ico si-o">💳</div><div><div class="stat-num" id="gp-comm2">—</div><div class="stat-lbl">Commission Rate</div></div></div>
+      </div>
+      <div class="admin-card"><div class="admin-card-head"><h4>ℹ️ How Earnings Work</h4></div><div class="admin-card-body"><div style="font-size:.875rem;color:var(--dark);line-height:2"><div>📌 Tourist pays your rate directly when booking is confirmed</div><div>📌 RajYatra charges a platform commission (set by admin)</div><div>📌 Net earnings = Your rate - Commission</div><div>📌 Revenue updates after each accepted booking</div></div></div></div>
+    </div>
+
+  </main>
+</div>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}My Profile — RajYatra AI{% endblock %}
+{% block content %}
+<div class="page">
+  <section class="sec">
+    <div class="wrap-md">
+      <div class="prof-head fade-up">
+        <img class="prof-pic" src="" alt="Profile" id="pp-img" onerror="this.src='https://ui-avatars.com/api/?name=User&background=E65A28&color=fff&size=200'">
+        <div style="flex:1">
+          <h2 style="margin-bottom:3px" id="pn">Loading...</h2>
+          <div class="muted" id="pe"></div>
+          <div class="muted" id="pp" style="font-size:.8rem;margin-top:2px"></div>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:9px">
+            <span class="badge b-gold" id="pt">Free Plan</span>
+            <span class="badge" id="p-role"></span>
+          </div>
+          <div class="muted mt-8" id="ps" style="font-size:.78rem"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:9px;align-items:flex-end">
+          <a href="/pricing" class="btn btn-gold btn-sm">💎 Upgrade Plan</a>
+          <a href="/ai-assistant" class="btn btn-outline btn-sm">🤖 AI Guide</a>
+          <a href="/become-guide" class="btn btn-purple btn-sm">🎯 Become Guide</a>
+          <button class="btn btn-ghost btn-sm" onclick="logout()">Logout</button>
+        </div>
+      </div>
+      <div id="pp-guide-app"></div>
+      <div class="prof-tabs fade-up">
+        <div class="prof-tab active" data-p="bookings">📅 Bookings</div>
+        <div class="prof-tab" data-p="places">📸 My Places</div>
+        <div class="prof-tab" data-p="itineraries">🗺️ Itineraries</div>
+      </div>
+      <div class="prof-panel active" id="pp-bookings">
+        <div class="tbl-wrap"><div class="tbl-head"><h4>🗓️ Guide Bookings</h4><a href="/guides" class="btn btn-primary btn-sm">Book a Guide</a></div>
+        <div class="tbl-scroll"><table class="tbl"><thead><tr><th>ID</th><th>Guide</th><th>Date</th><th>Amount</th><th>Status</th><th>Guide Response</th><th>Contact</th></tr></thead><tbody><tr><td colspan="7" style="text-align:center;padding:32px;color:var(--muted)">Loading...</td></tr></tbody></table></div></div>
+      </div>
+      <div class="prof-panel" id="pp-places">
+        <div class="tbl-wrap"><div class="tbl-head"><h4>📸 Uploaded Places</h4><a href="/upload" class="btn btn-primary btn-sm">New Upload</a></div>
+        <div class="tbl-scroll"><table class="tbl"><thead><tr><th>Place</th><th>City</th><th>Submitted</th><th>Status</th></tr></thead><tbody><tr><td colspan="4" style="text-align:center;padding:32px;color:var(--muted)">Loading...</td></tr></tbody></table></div></div>
+      </div>
+      <div class="prof-panel" id="pp-itineraries">
+        <div id="pp-itin-content" style="padding:10px 0"><div style="text-align:center;padding:32px;color:var(--muted)">Loading...</div></div>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

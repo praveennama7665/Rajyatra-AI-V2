@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Verified Guides — RajYatra AI{% endblock %}
+{% block content %}
+<div class="page">
+  <section style="background:linear-gradient(135deg,var(--cream),var(--gold-pale));padding:52px 0 34px">
+    <div class="wrap">
+      <div class="sec-head fade-up" style="margin-bottom:26px"><span class="kicker">👤 Local Experts</span><h1>Verified Guides — <em style="color:var(--gold)">Safe & Trusted</em></h1><p>Government-verified locals who know the real Rajasthan. Book them, rate them, trust them!</p></div>
+      <div style="display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap">
+        <div class="fca gap-8"><label style="font-weight:600;font-size:.84rem">🏙️ City:</label>
+          <select id="city-filter-guides" class="fc" style="width:190px">
+            <option value="all">All Cities</option>
+            {% for c in ["Jaipur","Jodhpur","Udaipur","Jaisalmer","Pushkar","Ajmer","Bikaner","Kota","Alwar","Bharatpur","Chittorgarh","Bundi","Sawai Madhopur","Sikar","Nagaur","Barmer","Jhunjhunu","Tonk","Rajsamand","Pali","Mount Abu","Mandawa","Ranthambore","Kumbhalgarh"] %}
+            <option>{{ c }}</option>{% endfor %}
+          </select>
+        </div>
+        <div style="background:white;padding:7px 14px;border-radius:999px;border:1px solid var(--light);font-size:.8rem;color:var(--muted)">✅ Verified = Government Approved</div>
+      </div>
+    </div>
+  </section>
+  <section class="sec-sm">
+    <div class="wrap">
+      <div class="guides-grid g-auto" id="guides-grid">
+        <div class="skel" style="height:340px;border-radius:14px"></div>
+        <div class="skel" style="height:340px;border-radius:14px"></div>
+        <div class="skel" style="height:340px;border-radius:14px"></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec-sm" style="background:var(--off)">
+    <div class="wrap">
+      <div class="g-4 fade-up">
+        {% for ico,title,desc in [("🏛️","Government Verified","Background checked, ID verified, licensed by tourism board."),("💰","Best Prices","Direct booking — no middlemen, no hidden charges."),("🗣️","Multilingual","Hindi, English, French, German and more."),("⭐","Rated & Reviewed","Real reviews from verified tourists only.")] %}
+        <div class="card card-hov" style="padding:20px;text-align:center"><div style="font-size:1.8rem;margin-bottom:10px">{{ ico }}</div><h4 style="margin-bottom:7px">{{ title }}</h4><p style="font-size:.82rem;color:var(--muted)">{{ desc }}</p></div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+</div>
+<!-- Booking Modal -->
+<div class="mo" id="bk-mo">
+  <div class="modal">
+    <div class="modal-head"><div><h3>📅 Book a Guide</h3><p class="muted">Send a booking request — guide will accept/reject</p></div><button class="modal-x" onclick="document.getElementById('bk-mo').classList.remove('open');document.body.style.overflow=''">✕</button></div>
+    <div style="background:var(--off);border-radius:var(--r-sm);padding:13px;margin-bottom:16px;display:flex;align-items:center;gap:11px">
+      <div style="font-size:1.3rem">👤</div>
+      <div style="flex:1"><div style="font-weight:700;font-size:.9rem" class="bk-name"></div><div class="muted bk-city"></div></div>
+      <div style="text-align:right"><div style="font-family:var(--f-display);font-size:1.2rem;font-weight:700;color:var(--orange)" class="bk-price"></div><div class="muted" style="font-size:.72rem">/day</div></div>
+    </div>
+    <div class="fg"><label class="fl">📅 Tour Date</label><input type="date" id="bk-date" class="fc"></div>
+    <div class="fg"><label class="fl">💬 Message to Guide (optional)</label><textarea id="bk-msg" class="fc" rows="2" placeholder="Group size, preferences, special requirements..."></textarea></div>
+    <div style="background:var(--blue-pale);border:1px solid var(--blue);border-radius:var(--r-sm);padding:10px;margin-bottom:16px;font-size:.82rem;color:var(--blue)">ℹ️ Guide will accept or reject within 24 hours. If accepted, you'll receive their phone number.</div>
+    <div style="display:flex;gap:9px">
+      <button id="bk-confirm" class="btn btn-primary" style="flex:1" onclick="confirmBooking()">Send Booking Request</button>
+      <button class="btn btn-ghost" onclick="document.getElementById('bk-mo').classList.remove('open');document.body.style.overflow=''">Cancel</button>
+    </div>
+  </div>
+</div>
+<!-- Reviews Modal -->
+<div class="mo" id="rev-mo">
+  <div class="modal">
+    <div class="modal-head"><div><h3>⭐ Guide Reviews</h3><p class="muted rev-guide-name"></p></div><button class="modal-x" onclick="document.getElementById('rev-mo').classList.remove('open');document.body.style.overflow=''">✕</button></div>
+    <div id="g-reviews-list" style="max-height:260px;overflow-y:auto;margin-bottom:16px"></div>
+    <div style="border-top:1px solid var(--light);padding-top:14px">
+      <div style="font-weight:600;font-size:.82rem;margin-bottom:6px">Write a Review</div>
+      <div class="star-pick"><input type="radio" name="gr" id="gr5" value="5"><label for="gr5">★</label><input type="radio" name="gr" id="gr4" value="4"><label for="gr4">★</label><input type="radio" name="gr" id="gr3" value="3"><label for="gr3">★</label><input type="radio" name="gr" id="gr2" value="2"><label for="gr2">★</label><input type="radio" name="gr" id="gr1" value="1"><label for="gr1">★</label></div>
+      <textarea id="gr-comment" class="fc mt-8" rows="2" placeholder="Share your experience with this guide..."></textarea>
+      <button id="submit-g-review" class="btn btn-primary btn-sm mt-8">Submit Review</button>
+    </div>
+  </div>
+</div>
+{% endblock %}

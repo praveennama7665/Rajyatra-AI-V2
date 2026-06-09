@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Explore Rajasthan — RajYatra AI{% endblock %}
+{% block content %}
+<div class="page">
+  <section style="background:linear-gradient(135deg,var(--cream),var(--orange-pale));padding:52px 0 34px">
+    <div class="wrap">
+      <div class="sec-head fade-up" style="margin-bottom:26px"><span class="kicker">🗺️ Rajasthan</span><h1>Explore <em style="color:var(--gold)">Rajasthan</em></h1><p>Famous landmarks to hidden community gems — all in one place. Use Near Me to find spots closest to you!</p></div>
+      <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center;justify-content:center;max-width:700px;margin:0 auto">
+        <div style="flex:1;min-width:200px;position:relative"><input type="text" id="ps" class="fc" placeholder="🔍 Search places, cities..."></div>
+        <button id="near-me" class="btn btn-outline">📍 Near Me</button>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-primary btn-sm" data-cat="all">All</button>
+          <button class="btn btn-sm" data-cat="famous" style="background:var(--orange-pale);color:var(--orange);border:1.5px solid var(--orange)">⭐ Famous</button>
+          <button class="btn btn-sm" data-cat="hidden" style="background:var(--gold-pale);color:#8B7020;border:1.5px solid var(--gold)">💎 Hidden</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="filter-bar"><div class="filter-in"><button class="city-chip active" data-city="all">🗺️ All Cities</button></div></div>
+  <section class="sec-sm">
+    <div class="wrap">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:9px">
+        <div id="places-count" class="muted"></div>
+        <a href="/upload" class="btn btn-outline btn-sm">📸 Share a Hidden Gem</a>
+      </div>
+      <div class="places-grid g-auto" id="places-grid">
+        <div class="skel" style="height:260px;border-radius:14px"></div>
+        <div class="skel" style="height:260px;border-radius:14px"></div>
+        <div class="skel" style="height:260px;border-radius:14px"></div>
+        <div class="skel" style="height:260px;border-radius:14px"></div>
+        <div class="skel" style="height:260px;border-radius:14px"></div>
+        <div class="skel" style="height:260px;border-radius:14px"></div>
+      </div>
+    </div>
+  </section>
+</div>
+<!-- Place Modal -->
+<div class="mo" id="place-mo">
+  <div class="modal" style="max-width:580px;padding:0;overflow:hidden">
+    <div style="position:relative">
+      <img class="m-img" src="" alt="" style="width:100%;height:240px;object-fit:cover">
+      <button onclick="closePlaceModal()" style="position:absolute;top:10px;right:10px;background:rgba(255,255,255,.9);border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.95rem;backdrop-filter:blur(4px)">✕</button>
+      <span class="m-rating" style="position:absolute;bottom:10px;left:12px;background:rgba(255,255,255,.95);border-radius:999px;padding:3px 9px;font-size:.76rem;font-weight:700;color:var(--ink)"></span>
+    </div>
+    <div style="padding:22px">
+      <div class="m-city" style="color:var(--orange);font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px"></div>
+      <h2 class="m-title" style="margin-bottom:9px;font-size:1.4rem"></h2>
+      <p class="m-desc" style="color:var(--muted);line-height:1.8;margin-bottom:14px;font-size:.88rem"></p>
+      <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:18px">
+        <span class="m-fee badge b-green"></span>
+        <span class="m-best" style="font-size:.8rem;color:var(--muted)"></span>
+      </div>
+      <div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px">
+        <a class="m-map btn btn-primary btn-sm" href="#" target="_blank" style="display:none">🗺️ View on Google Maps</a>
+        <button class="btn btn-outline btn-sm" onclick="window.location.href='/ai-assistant?q='+encodeURIComponent('Tell me about '+(document.querySelector('.m-title')||{textContent:''}).textContent)">🤖 Ask AI About This</button>
+        <button onclick="closePlaceModal()" class="btn btn-ghost btn-sm">Close</button>
+      </div>
+      <div class="review-section" style="border-top:1px solid var(--light);padding-top:16px">
+        <h4 style="margin-bottom:11px">⭐ Reviews</h4>
+        <div id="place-reviews-list" style="max-height:180px;overflow-y:auto;margin-bottom:14px"></div>
+        <div style="border-top:1px solid var(--light);padding-top:13px">
+          <div style="font-weight:600;font-size:.82rem;margin-bottom:6px">Leave a Review</div>
+          <div class="star-pick">
+            <input type="radio" name="pr" id="pr5" value="5"><label for="pr5">★</label>
+            <input type="radio" name="pr" id="pr4" value="4"><label for="pr4">★</label>
+            <input type="radio" name="pr" id="pr3" value="3"><label for="pr3">★</label>
+            <input type="radio" name="pr" id="pr2" value="2"><label for="pr2">★</label>
+            <input type="radio" name="pr" id="pr1" value="1"><label for="pr1">★</label>
+          </div>
+          <textarea id="pr-comment" class="fc mt-8" rows="2" placeholder="Share your experience..."></textarea>
+          <button id="submit-p-review" class="btn btn-primary btn-sm mt-8">Submit Review</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

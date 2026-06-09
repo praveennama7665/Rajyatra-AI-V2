@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>RajYatra AI — Welcome</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏰</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@400;500;600&family=Satisfy&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html,body{width:100%;height:100%;overflow:hidden;background:#0d0800;font-family:'Inter',sans-serif}
+    .wrap{position:fixed;inset:0}
+    .slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .9s ease}
+    .slide.active{opacity:1;pointer-events:all}
+    .slide-bg{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.07);transition:transform 8s ease}
+    .slide.active .slide-bg{transform:scale(1)}
+    .slide-ov{position:absolute;inset:0;background:linear-gradient(170deg,rgba(8,4,0,.22) 0%,rgba(8,4,0,.06) 30%,rgba(8,4,0,.58) 70%,rgba(8,4,0,.88) 100%)}
+    #sl0 .slide-bg{background-image:url('https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?w=1920&q=80&auto=format&fit=crop')}
+    #sl1 .slide-bg{background-image:url('https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?w=1920&q=80&auto=format&fit=crop')}
+    #sl2 .slide-bg{background-image:url('https://images.unsplash.com/photo-1587135941948-670b381f08ce?w=1920&q=80&auto=format&fit=crop')}
+    #sl3 .slide-bg{background-image:url('https://images.unsplash.com/photo-1586500036706-41963de24d8b?w=1920&q=80&auto=format&fit=crop')}
+    #sl4 .slide-bg{background-image:url('https://images.unsplash.com/photo-1549880338-65ddcdfd017b?w=1920&q=80&auto=format&fit=crop')}
+    .slide-body{position:relative;z-index:4;text-align:center;color:white;padding:20px 28px 140px;max-width:740px;width:100%;opacity:0;transform:translateY(36px);transition:opacity .85s ease .3s,transform .85s cubic-bezier(.22,1,.36,1) .3s}
+    .slide.active .slide-body{opacity:1;transform:translateY(0)}
+    .kicker{display:inline-flex;align-items:center;gap:8px;padding:8px 22px;border-radius:999px;background:rgba(212,175,55,.22);border:1px solid rgba(212,175,55,.5);color:#FFD54F;font-size:.84rem;font-weight:600;margin-bottom:20px;backdrop-filter:blur(12px)}
+    .slide-title{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5.5vw,4rem);font-weight:700;line-height:1.12;color:white;text-shadow:0 4px 24px rgba(0,0,0,.5);margin-bottom:18px}
+    .slide-title .gold{color:#FFD54F}.slide-title .coral{color:#FFA94D;font-style:italic}
+    .slide-desc{font-size:clamp(.98rem,2vw,1.1rem);color:rgba(255,255,255,.86);line-height:1.82;text-shadow:0 2px 8px rgba(0,0,0,.4);margin-bottom:28px;max-width:580px;margin-left:auto;margin-right:auto}
+    .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:28px}
+    .chip{padding:8px 18px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.92);font-size:.84rem;backdrop-filter:blur(10px)}
+    .pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:28px}
+    .pill{padding:9px 18px;border-radius:999px;background:rgba(0,0,0,.35);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);color:white;font-size:.85rem;display:flex;align-items:center;gap:8px}
+    .pill strong{color:#FFD54F}
+    .actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+    .btn-gold{padding:14px 34px;border-radius:999px;background:linear-gradient(135deg,#D4AF37,#F5C842);color:#1A0800;font-size:1rem;font-weight:700;border:none;cursor:pointer;box-shadow:0 8px 28px rgba(212,175,55,.45);transition:transform .25s;text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-family:'Inter',sans-serif}
+    .btn-gold:hover{transform:translateY(-3px)}
+    .btn-glass{padding:14px 28px;border-radius:999px;background:rgba(255,255,255,.1);backdrop-filter:blur(12px);border:2px solid rgba(255,255,255,.32);color:white;font-size:1rem;font-weight:600;cursor:pointer;transition:background .25s;text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-family:'Inter',sans-serif}
+    .btn-glass:hover{background:rgba(255,255,255,.2)}
+    .pbar-wrap{position:fixed;top:0;left:0;right:0;height:3px;background:rgba(255,255,255,.1);z-index:200}
+    .pbar{height:100%;background:linear-gradient(90deg,#E65A28,#D4AF37);width:20%;border-radius:0 2px 2px 0;transition:width .45s ease}
+    .topbar{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:18px 26px;z-index:100}
+    .logo-wrap{display:flex;align-items:center;gap:10px}
+    .logo-ico{width:40px;height:40px;background:linear-gradient(135deg,#E65A28,#D4AF37);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+    .logo-txt{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:white;line-height:1.1}
+    .logo-sub{font-family:'Satisfy',cursive;font-size:.66rem;color:rgba(255,255,255,.65);display:block}
+    .skip-btn{padding:9px 20px;border-radius:999px;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.85);font-size:.875rem;font-weight:500;cursor:pointer;transition:background .2s;text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-family:'Inter',sans-serif}
+    .skip-btn:hover{background:rgba(255,255,255,.2)}
+    .bot-nav{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:22px;padding:22px 24px 42px;background:linear-gradient(transparent,rgba(0,0,0,.4));z-index:100}
+    .arrow{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);color:white;font-size:1.4rem;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s}
+    .arrow:hover{background:rgba(230,90,40,.5)}
+    .arrow:disabled{opacity:.25;cursor:default}
+    .dots{display:flex;gap:8px;align-items:center}
+    .sw-dot{width:7px;height:7px;border-radius:999px;background:rgba(255,255,255,.35);cursor:pointer;transition:all .4s cubic-bezier(.34,1.56,.64,1)}
+    .sw-dot.active{width:26px;background:#D4AF37}
+    .counter{position:fixed;bottom:50px;right:24px;color:rgba(255,255,255,.4);font-size:.74rem;font-weight:600;letter-spacing:1px;z-index:100}
+    @media(max-width:600px){.slide-title{font-size:2rem}.slide-desc{font-size:.96rem}.btn-gold,.btn-glass{padding:12px 22px;font-size:.92rem}.topbar{padding:14px 16px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="pbar-wrap"><div class="pbar" id="pbar"></div></div>
+  <div class="topbar">
+    <div class="logo-wrap">
+      <div class="logo-ico">🏰</div>
+      <div><div class="logo-txt">RajYatra AI</div><span class="logo-sub">Padharo Mhare Des 🙏</span></div>
+    </div>
+    <a href="/" class="skip-btn">Skip →</a>
+  </div>
+
+  <!-- Slide 1 — Hawa Mahal -->
+  <div class="slide active" id="sl0">
+    <div class="slide-bg"></div><div class="slide-ov"></div>
+    <div class="slide-body">
+      <div class="kicker">✨ Welcome to RajYatra AI</div>
+      <h1 class="slide-title">Discover <span class="gold">Rajasthan</span><br><span class="coral">Like Never Before</span></h1>
+      <p class="slide-desc">From the 953 windows of Hawa Mahal to the golden dunes of the Thar Desert — experience Rajasthan through the eyes of local experts and AI intelligence.</p>
+      <div class="pills">
+        <div class="pill">🏰 <strong>33+</strong> Cities</div>
+        <div class="pill">💎 <strong>500+</strong> Hidden Gems</div>
+        <div class="pill">👤 <strong>120+</strong> Verified Guides</div>
+        <div class="pill">🤖 AI <strong>24/7</strong></div>
+      </div>
+      <div class="actions"><button class="btn-gold" onclick="goNext()">Explore More →</button><a href="/" class="btn-glass">🏠 Homepage</a></div>
+    </div>
+  </div>
+
+  <!-- Slide 2 — Mehrangarh -->
+  <div class="slide" id="sl1">
+    <div class="slide-bg"></div><div class="slide-ov"></div>
+    <div class="slide-body">
+      <div class="kicker">🤖 AI-Powered Cultural Guide</div>
+      <h1 class="slide-title">Your Personal <span class="gold">Rajasthan</span><br><span class="coral">Expert — 24/7</span></h1>
+      <p class="slide-desc">Ask anything in plain English! Plan a 3-day Jaipur trip, find the best Dal Baati Churma, learn the history of Mehrangarh Fort, or get budget travel tips.</p>
+      <div class="chips">
+        <span class="chip">"Plan a 3-day Jaipur trip"</span>
+        <span class="chip">"Best food in Jodhpur?"</span>
+        <span class="chip">"Budget trip to Jaisalmer"</span>
+        <span class="chip">"Pushkar Camel Fair dates?"</span>
+      </div>
+      <div class="actions"><button class="btn-gold" onclick="goNext()">Continue →</button><button class="btn-glass" onclick="goPrev()">← Back</button></div>
+    </div>
+  </div>
+
+  <!-- Slide 3 — Udaipur -->
+  <div class="slide" id="sl2">
+    <div class="slide-bg"></div><div class="slide-ov"></div>
+    <div class="slide-body">
+      <div class="kicker">💎 Community Hidden Gems</div>
+      <h1 class="slide-title">Places <span class="gold">Google Maps</span><br><span class="coral">Does Not Know</span></h1>
+      <p class="slide-desc">Beyond the tourist trail lies the real Rajasthan. Community members share secret spots, hidden temples, and authentic dhabas found nowhere else. Share yours too!</p>
+      <div class="chips"><span class="chip">📸 Community Uploaded</span><span class="chip">✅ Admin Verified</span><span class="chip">🗺️ GPS Tagged</span><span class="chip">⭐ Star Rated</span></div>
+      <div class="actions"><button class="btn-gold" onclick="goNext()">Next →</button><button class="btn-glass" onclick="goPrev()">← Back</button></div>
+    </div>
+  </div>
+
+  <!-- Slide 4 — Jaisalmer -->
+  <div class="slide" id="sl3">
+    <div class="slide-bg"></div><div class="slide-ov"></div>
+    <div class="slide-body">
+      <div class="kicker">✅ Verified Local Guides</div>
+      <h1 class="slide-title">Explore With <span class="gold">Real</span><br><span class="coral">Local Experts</span></h1>
+      <p class="slide-desc">Government-verified guides — locals who know paths not on any map, stories not in any book, and food found only in local homes. Best experience, best price!</p>
+      <div class="chips"><span class="chip">👤 120+ Guides</span><span class="chip">⭐ 4.8 Avg Rating</span><span class="chip">💰 From ₹1500/day</span><span class="chip">🌍 10+ Languages</span></div>
+      <div class="actions"><button class="btn-gold" onclick="goNext()">Last Slide →</button><button class="btn-glass" onclick="goPrev()">← Back</button></div>
+    </div>
+  </div>
+
+  <!-- Slide 5 — Pushkar -->
+  <div class="slide" id="sl4">
+    <div class="slide-bg"></div><div class="slide-ov"></div>
+    <div class="slide-body">
+      <div class="kicker">🚀 Start Your Journey — Free!</div>
+      <h1 class="slide-title">Begin Your <span class="gold">Rajasthan</span><br><span class="coral">Adventure Today!</span></h1>
+      <p class="slide-desc">Create a free account, chat with the AI guide, discover hidden gems, and book verified guides. Padharo Mhare Des — Rajasthan is waiting!</p>
+      <div class="actions"><a href="/auth" class="btn-gold">🚀 Register Free!</a><a href="/" class="btn-glass">🏠 Homepage</a></div>
+    </div>
+  </div>
+
+  <div class="bot-nav">
+    <button class="arrow sw-prev" disabled>‹</button>
+    <div class="dots">
+      <div class="sw-dot active" onclick="goTo(0)"></div>
+      <div class="sw-dot" onclick="goTo(1)"></div>
+      <div class="sw-dot" onclick="goTo(2)"></div>
+      <div class="sw-dot" onclick="goTo(3)"></div>
+      <div class="sw-dot" onclick="goTo(4)"></div>
+    </div>
+    <button class="arrow sw-next">›</button>
+  </div>
+  <div class="counter" id="sc">01 / 05</div>
+</div>
+<div id="tw"></div>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

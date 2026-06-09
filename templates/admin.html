@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — RajYatra AI{% endblock %}
+{% block content %}
+<div class="page admin-page">
+  <!-- Top Header -->
+  <div style="background:white;border-bottom:1px solid var(--light);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;position:sticky;top:var(--nav-h);z-index:99;box-shadow:var(--sh-sm)">
+    <div class="fca gap-12">
+      <div style="width:36px;height:36px;background:linear-gradient(135deg,var(--orange),var(--gold));border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.1rem">⚙️</div>
+      <div><div style="font-family:var(--f-display);font-weight:700;font-size:1.1rem;color:var(--ink)">Admin Dashboard</div><div class="muted" style="font-size:.76rem">RajYatra AI Platform</div></div>
+    </div>
+    <div class="fca gap-8">
+      <a href="/super-admin" class="btn btn-outline btn-sm">🔐 Super Admin</a>
+      <a href="/" class="btn btn-ghost btn-sm">🏠 Main Site</a>
+      <button class="btn btn-ghost btn-sm" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <!-- Tab Navigation -->
+  <div class="admin-topnav">
+    <div class="admin-tab active" data-p="overview">📊 Overview</div>
+    <div class="admin-tab" data-p="places">📍 Places Review</div>
+    <div class="admin-tab" data-p="applications">🎯 Guide Applications</div>
+    <div class="admin-tab" data-p="verify">✅ Verify Requests</div>
+    <div class="admin-tab" data-p="guides">👤 Guides</div>
+    <div class="admin-tab" data-p="users">👥 Users</div>
+    <div class="admin-tab" data-p="bookings">📅 Bookings</div>
+    <div class="admin-tab" data-p="reviews">⭐ Reviews</div>
+    <div class="admin-tab" data-p="locations">📍 Live Locations</div>
+  </div>
+
+  <div class="admin-content">
+
+    <!-- OVERVIEW -->
+    <div class="admin-panel active" id="ap-overview">
+      <div class="admin-panel-head"><h2>📊 Platform Overview</h2><p class="muted">Real-time platform status at a glance</p></div>
+      <div class="stat-g">
+        <div class="stat-c"><div class="stat-ico si-o">👥</div><div><div class="stat-num" id="as-users">—</div><div class="stat-lbl">Total Users</div></div></div>
+        <div class="stat-c"><div class="stat-ico si-r">🚫</div><div><div class="stat-num" id="as-blocked">—</div><div class="stat-lbl">Blocked</div></div></div>
+        <div class="stat-c"><div class="stat-ico si-g">⏳</div><div><div class="stat-num" id="as-pending">—</div><div class="stat-lbl">Pending Places</div></div></div>
+        <div class="stat-c"><div class="stat-ico si-b">👤</div><div><div class="stat-num" id="as-guides">—</div><div class="stat-lbl">Total Guides</div></div></div>
+        <div class="stat-c"><div class="stat-ico si-b">📅</div><div><div class="stat-num" id="as-bookings">—</div><div class="stat-lbl">Bookings</div></div></div>
+        <div class="stat-c"><div class="stat-ico si-gr">🎯</div><div><div class="stat-num" id="as-apps">—</div><div class="stat-lbl">Pending Apps</div></div></div>
+        <div class="stat-c"><div class="stat-ico si-g">✅</div><div><div class="stat-num" id="as-verify">—</div><div class="stat-lbl">Verify Requests</div></div></div>
+        <div class="stat-c"><div class="stat-ico si-o">⭐</div><div><div class="stat-num" id="as-reviews">—</div><div class="stat-lbl">Total Reviews</div></div></div>
+      </div>
+      <div class="g-2" style="gap:18px">
+        <div style="background:white;border-radius:var(--r);padding:22px;box-shadow:var(--sh-sm);border:1px solid var(--light)">
+          <h4 style="margin-bottom:14px">⚡ Quick Actions</h4>
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <button class="btn btn-primary" onclick="document.querySelector('[data-p=places]').click()">📍 Review Pending Places</button>
+            <button class="btn btn-outline" onclick="document.querySelector('[data-p=applications]').click()">🎯 Review Guide Applications</button>
+            <button class="btn btn-outline" onclick="document.querySelector('[data-p=verify]').click()">✅ Process Verify Requests</button>
+            <button class="btn btn-ghost" onclick="document.querySelector('[data-p=users]').click()">👥 Manage Users</button>
+          </div>
+        </div>
+        <div style="background:white;border-radius:var(--r);padding:22px;box-shadow:var(--sh-sm);border:1px solid var(--light)">
+          <h4 style="margin-bottom:14px">📋 Admin Permissions</h4>
+          <div style="font-size:.82rem;color:var(--muted);line-height:2">
+            ✅ Approve / reject community places<br>
+            ✅ View place image (full size) + verify on map<br>
+            ✅ Review guide applications<br>
+            ✅ Process verification requests (after payment)<br>
+            ✅ Add, verify, feature guides<br>
+            ✅ Block / unblock regular tourists<br>
+            ✅ Change tourist subscription plans<br>
+            ✅ Accept / reject guide booking requests<br>
+            ✅ Delete inappropriate reviews<br>
+            ✅ View tourist live locations<br>
+            ❌ Cannot access Super Admin panel<br>
+            ❌ Cannot block or modify other admins
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLACES REVIEW -->
+    <div class="admin-panel" id="ap-places">
+      <div class="admin-panel-head fcb flex-wrap gap-12">
+        <div><h2>📍 Places Review</h2><p class="muted">Community hidden gem submissions — verify location on map before approving</p></div>
+        <div class="fca gap-8">
+          <select id="places-status-f" class="fc" style="width:150px">
+            <option value="pending">⏳ Pending</option>
+            <option value="approved">✅ Approved</option>
+            <option value="rejected">❌ Rejected</option>
+          </select>
+          <button class="btn btn-outline btn-sm" onclick="loadAdminPlaces(document.getElementById('places-status-f').value)">🔄 Refresh</button>
+        </div>
+      </div>
+      <div id="admin-places-list"><div style="text-align:center;padding:32px;color:var(--muted)">Loading...</div></div>
+    </div>
+
+    <!-- GUIDE APPLICATIONS -->
+    <div class="admin-panel" id="ap-applications">
+      <div class="admin-panel-head fcb flex-wrap gap-12">
+        <div><h2>🎯 Guide Applications</h2><p class="muted">Review and approve guide applications — approved applicants get a guide profile created automatically</p></div>
+        <button class="btn btn-outline btn-sm" onclick="loadApplications()">🔄 Refresh</button>
+      </div>
+      <div id="apps-list"><div style="text-align:center;padding:32px;color:var(--muted)">Loading...</div></div>
+    </div>
+
+    <!-- VERIFY REQUESTS -->
+    <div class="admin-panel" id="ap-verify">
+      <div class="admin-panel-head fcb flex-wrap gap-12">
+        <div><h2>✅ Verification Requests</h2><p class="muted">Guides who paid subscription and are requesting verified badge</p></div>
+        <button class="btn btn-outline btn-sm" onclick="loadVerifyRequests()">🔄 Refresh</button>
+      </div>
+      <div style="background:var(--gold-pale);border:1px solid var(--gold);border-radius:var(--r-sm);padding:11px;margin-bottom:18px;font-size:.82rem;color:#7B6010">
+        ⚠️ Only grant verified badge if the guide has actually paid subscription. Check payment_id carefully.
+      </div>
+      <div id="verify-list"><div style="text-align:center;padding:32px;color:var(--muted)">Loading...</div></div>
+    </div>
+
+    <!-- GUIDES -->
+    <div class="admin-panel" id="ap-guides">
+      <div class="admin-panel-head"><h2>👤 Guide Management</h2><p class="muted">Add, verify, feature and manage guide listings</p></div>
+      <div style="background:white;border-radius:var(--r);padding:22px;box-shadow:var(--sh-sm);border:1px solid var(--light);margin-bottom:20px">
+        <h4 style="margin-bottom:16px">➕ Add New Guide Manually</h4>
+        <form id="add-guide-form">
+          <div class="g-2" style="gap:13px">
+            <div class="fg" style="margin-bottom:0"><label class="fl">Full Name</label><input type="text" name="gname" class="fc" placeholder="Guide name" required></div>
+            <div class="fg" style="margin-bottom:0"><label class="fl">Phone</label><input type="tel" name="phone" class="fc" placeholder="9XXXXXXXXX" required></div>
+            <div class="fg" style="margin-bottom:0"><label class="fl">Email</label><input type="email" name="email" class="fc" placeholder="guide@email.com" required></div>
+            <div class="fg" style="margin-bottom:0"><label class="fl">Expert City</label>
+              <select name="city" class="fc" required>
+                <option value="">Select city</option>
+                {% for c in ["Jaipur","Jodhpur","Udaipur","Jaisalmer","Pushkar","Ajmer","Bikaner","Kota","Chittorgarh","Ranthambore","Mount Abu","Mandawa","Bundi","Alwar","Bharatpur","Rajsamand","Sikar","Nagaur","Barmer","Tonk","Pali","Sirohi"] %}
+                <option>{{ c }}</option>{% endfor %}
+              </select>
+            </div>
+            <div class="fg" style="margin-bottom:0"><label class="fl">Experience (years)</label><input type="number" name="exp" class="fc" value="3" min="0" max="50"></div>
+            <div class="fg" style="margin-bottom:0"><label class="fl">Price/Day (₹)</label><input type="number" name="price" class="fc" value="1500" step="100"></div>
+          </div>
+          <div class="fg mt-16"><label class="fl">Languages (comma separated)</label><input type="text" name="langs" class="fc" placeholder="Hindi, English, French"></div>
+          <div class="fg"><label class="fl">Bio</label><textarea name="bio" class="fc" rows="2" placeholder="Brief introduction..."></textarea></div>
+          <button type="submit" class="btn btn-primary">➕ Add Guide</button>
+        </form>
+      </div>
+      <div class="tbl-wrap">
+        <div class="tbl-head fcb flex-wrap gap-9"><h4>All Guides</h4><button class="btn btn-outline btn-sm" onclick="loadAdminGuides()">🔄 Refresh</button></div>
+        <div class="tbl-scroll"><table class="tbl" id="admin-guides-tbl"><thead><tr><th>Guide</th><th>City</th><th>Price</th><th>Revenue</th><th>Status</th><th>Rating</th><th>Commission %</th><th>Actions</th></tr></thead><tbody><tr><td colspan="8" style="text-align:center;padding:24px;color:var(--muted)">Click Refresh to load guides</td></tr></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- USERS -->
+    <div class="admin-panel" id="ap-users">
+      <div class="admin-panel-head fcb flex-wrap gap-12">
+        <div><h2>👥 User Management</h2><p class="muted">Block/unblock tourists, change subscription plans</p></div>
+        <input type="text" id="user-search" class="fc" placeholder="🔍 Search name or email..." style="width:240px">
+      </div>
+      <div class="tbl-wrap">
+        <div class="tbl-scroll"><table class="tbl" id="admin-users-tbl"><thead><tr><th>ID</th><th>User</th><th>Phone</th><th>Plan</th><th>Status</th><th>Last Seen</th><th>Joined</th><th>Actions</th></tr></thead><tbody><tr><td colspan="8" style="text-align:center;padding:32px;color:var(--muted)">Loading...</td></tr></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- BOOKINGS -->
+    <div class="admin-panel" id="ap-bookings">
+      <div class="admin-panel-head fcb flex-wrap gap-9">
+        <div><h2>📅 All Bookings</h2><p class="muted">Booking history and statuses</p></div>
+        <button class="btn btn-outline btn-sm" onclick="loadAdminBookings()">🔄 Refresh</button>
+      </div>
+      <div class="tbl-wrap">
+        <div class="tbl-scroll"><table class="tbl" id="admin-bk-tbl"><thead><tr><th>ID</th><th>Tourist</th><th>Guide</th><th>Date</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td colspan="6" style="text-align:center;padding:24px;color:var(--muted)">Click Refresh to load bookings</td></tr></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- REVIEWS -->
+    <div class="admin-panel" id="ap-reviews">
+      <div class="admin-panel-head fcb flex-wrap gap-9">
+        <div><h2>⭐ Review Moderation</h2><p class="muted">Delete inappropriate reviews</p></div>
+        <button class="btn btn-outline btn-sm" onclick="loadAdminReviews()">🔄 Refresh</button>
+      </div>
+      <div class="g-2" style="gap:18px">
+        <div style="background:white;border-radius:var(--r);padding:20px;box-shadow:var(--sh-sm);border:1px solid var(--light)"><h4 style="margin-bottom:13px">👤 Guide Reviews</h4><div id="guide-revs-list"><div class="muted">Click Refresh to load</div></div></div>
+        <div style="background:white;border-radius:var(--r);padding:20px;box-shadow:var(--sh-sm);border:1px solid var(--light)"><h4 style="margin-bottom:13px">📍 Place Reviews</h4><div id="place-revs-list"><div class="muted">Click Refresh to load</div></div></div>
+      </div>
+    </div>
+
+    <!-- LIVE LOCATIONS -->
+    <div class="admin-panel" id="ap-locations">
+      <div class="admin-panel-head fcb flex-wrap gap-9">
+        <div><h2>📍 Live User Locations</h2><p class="muted">Users who have consented to location sharing</p></div>
+        <button id="load-locs-btn" class="btn btn-primary btn-sm">📍 Load Locations</button>
+      </div>
+      <div style="background:var(--blue-pale);border:1px solid var(--blue);border-radius:var(--r-sm);padding:10px;margin-bottom:16px;font-size:.82rem;color:var(--blue)">ℹ️ Only users who explicitly consented to location tracking are shown. Admin sees tourists only; Super Admin sees all roles.</div>
+      <div id="locs-list"><div style="text-align:center;padding:32px;color:var(--muted)">Click "Load Locations" to see user positions</div></div>
+    </div>
+
+  </div>
+</div>
+<!-- Image Lightbox -->
+<div class="lightbox" id="lightbox"><img src="" alt="Full size"><button class="lightbox-close" onclick="closeLightbox()">✕</button></div>
+{% endblock %}

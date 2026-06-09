@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% block title %}Super Admin — RajYatra AI{% endblock %}
+{% block content %}
+<div class="page admin-page">
+  <!-- Top Header -->
+  <div style="background:linear-gradient(135deg,var(--ink),#2D1A0E);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;position:sticky;top:var(--nav-h);z-index:99;box-shadow:var(--sh-lg)">
+    <div class="fca gap-12">
+      <div style="width:36px;height:36px;background:linear-gradient(135deg,var(--red),var(--orange));border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.1rem">🔐</div>
+      <div><div style="font-family:var(--f-display);font-weight:700;font-size:1.1rem;color:white">Super Admin</div><div style="font-size:.73rem;color:rgba(255,255,255,.45)">Restricted — Full Platform Control</div></div>
+    </div>
+    <div class="fca gap-8">
+      <a href="/admin" class="btn btn-outline btn-sm" style="border-color:rgba(255,255,255,.3);color:white">⚙️ Admin Panel</a>
+      <a href="/" class="btn btn-ghost btn-sm" style="color:rgba(255,255,255,.7)">🏠 Main Site</a>
+      <button class="btn btn-ghost btn-sm" style="color:rgba(255,255,255,.7)" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <!-- Tab Navigation -->
+  <div class="admin-topnav" style="border-bottom:2px solid var(--red-pale)">
+    <div class="admin-tab active" data-p="logs">📋 Audit Logs</div>
+    <div class="admin-tab" data-p="analytics">📊 Analytics</div>
+    <div class="admin-tab" data-p="users">👥 All Users</div>
+    <div class="admin-tab" data-p="locs">📍 All Locations</div>
+    <div class="admin-tab" data-p="create-admin">➕ Create Admin</div>
+    <div class="admin-tab" data-p="announce">📢 Announcements</div>
+  </div>
+
+  <div class="admin-content">
+
+    <!-- AUDIT LOGS -->
+    <div class="admin-panel active" id="sa-logs">
+      <div class="admin-panel-head fcb flex-wrap gap-12">
+        <div><h2>📋 Immutable Audit Logs</h2><p class="muted">Every admin action permanently recorded — read-only, tamper-proof</p></div>
+        <button class="btn btn-outline btn-sm" onclick="loadSALogs()">🔄 Refresh</button>
+      </div>
+      <div style="background:white;border-radius:var(--r);box-shadow:var(--sh-sm);overflow:hidden;border:1px solid var(--light)">
+        <div style="padding:12px 18px;background:var(--ink);color:white;display:flex;align-items:center;justify-content:space-between">
+          <div style="font-family:monospace;font-size:.8rem;opacity:.6">SYSTEM AUDIT LOG — IMMUTABLE — READ ONLY</div>
+          <span class="badge b-green">🟢 Live</span>
+        </div>
+        <div id="sa-logs-list" style="max-height:520px;overflow-y:auto;font-size:.84rem"><div style="padding:32px;text-align:center;color:var(--muted)">Loading logs...</div></div>
+      </div>
+    </div>
+
+    <!-- ANALYTICS -->
+    <div class="admin-panel" id="sa-analytics">
+      <div class="admin-panel-head fcb flex-wrap gap-9">
+        <div><h2>📊 Platform Analytics</h2><p class="muted">System-wide metrics and revenue data</p></div>
+        <button class="btn btn-outline btn-sm" onclick="loadSAAnalytics()">🔄 Refresh</button>
+      </div>
+      <div class="stat-g">
+        <div class="stat-c"><div class="stat-ico si-o">👥</div><div><div class="stat-num" id="sa-total">—</div><div class="stat-lbl">Total Users</div></div></div>
+        <div class="stat-c"><div class="stat-ico si-b">🧳</div><div><div class="stat-num" id="sa-tourists">—</div><div class="stat-lbl">Tourists</div></div></div>
+        <div class="stat-c"><div class="stat-ico si-p">🧭</div><div><div class="stat-num" id="sa-guides">—</div><div class="stat-lbl">Guides</div></div></div>
+        <div class="stat-c"><div class="stat-ico si-o">⚙️</div><div><div class="stat-num" id="sa-admins">—</div><div class="stat-lbl">Admins</div></div></div>
+        <div class="stat-c"><div class="stat-ico si-r">🚫</div><div><div class="stat-num" id="sa-blocked">—</div><div class="stat-lbl">Blocked</div></div></div>
+        <div class="stat-c"><div class="stat-ico si-b">🎓</div><div><div class="stat-num" id="sa-student">—</div><div class="stat-lbl">Student Subs</div></div></div>
+        <div class="stat-c"><div class="stat-ico si-g">👑</div><div><div class="stat-num" id="sa-regular">—</div><div class="stat-lbl">Regular Subs</div></div></div>
+        <div class="stat-c"><div class="stat-ico si-gr">✅</div><div><div class="stat-num" id="sa-verified">—</div><div class="stat-lbl">Verified Guides</div></div></div>
+        <div class="stat-c"><div class="stat-ico si-o">📍</div><div><div class="stat-num" id="sa-places">—</div><div class="stat-lbl">Total Places</div></div></div>
+        <div class="stat-c"><div class="stat-ico si-b">📅</div><div><div class="stat-num" id="sa-bookings">—</div><div class="stat-lbl">Bookings</div></div></div>
+        <div class="stat-c"><div class="stat-ico si-g">⭐</div><div><div class="stat-num" id="sa-reviews">—</div><div class="stat-lbl">Total Reviews</div></div></div>
+        <div class="stat-c"><div class="stat-ico si-p">🎯</div><div><div class="stat-num" id="sa-apps">—</div><div class="stat-lbl">Pending Apps</div></div></div>
+      </div>
+      <div class="g-2" style="gap:18px">
+        <div style="background:white;border-radius:var(--r);padding:22px;box-shadow:var(--sh-sm);border:1px solid var(--light)">
+          <h4 style="margin-bottom:14px">💰 Monthly Revenue (MRR)</h4>
+          <div style="font-size:.88rem;color:var(--dark);line-height:2.2">
+            <div>🎓 Student (₹99 × subs): <strong style="color:var(--orange)" id="sa-mrr-s">—</strong></div>
+            <div>👑 Regular (₹299 × subs): <strong style="color:var(--gold)" id="sa-mrr-r">—</strong></div>
+            <div style="border-top:2px solid var(--light);padding-top:8px;margin-top:4px">📈 Total MRR: <strong style="font-size:1.1rem;color:var(--green)" id="sa-mrr-t">—</strong></div>
+            <div>🧭 Guide Total Revenue: <strong style="color:var(--blue)" id="sa-rev-g">—</strong></div>
+            <div>💳 Platform Commission (10%): <strong style="color:var(--orange)" id="sa-rev-p">—</strong></div>
+          </div>
+        </div>
+        <div style="background:white;border-radius:var(--r);padding:22px;box-shadow:var(--sh-sm);border:1px solid var(--light)">
+          <h4 style="margin-bottom:14px">🔐 Super Admin Permissions</h4>
+          <div style="font-size:.81rem;color:var(--muted);line-height:2">
+            ✅ View & manage ALL users including admins<br>
+            ✅ Change ANY user's role (tourist/guide/admin/super_admin)<br>
+            ✅ Block / unblock ANY user including admins<br>
+            ✅ Change ANY user's subscription plan<br>
+            ✅ Delete user accounts permanently<br>
+            ✅ Create new admin accounts<br>
+            ✅ View complete immutable audit logs<br>
+            ✅ View live locations of ALL users<br>
+            ✅ Full platform analytics & revenue data<br>
+            ✅ Send system-wide announcements<br>
+            ✅ Set per-admin permissions<br>
+            ❌ Cannot block yourself
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ALL USERS -->
+    <div class="admin-panel" id="sa-users">
+      <div class="admin-panel-head"><h2>👥 All Users — Full Control</h2><p class="muted">Manage everyone including admins — change roles, plans, block/unblock, delete</p></div>
+      <div class="fca gap-11 mb-18" style="flex-wrap:wrap">
+        <input type="text" id="sa-search" class="fc" placeholder="🔍 Search name or email..." style="flex:1;min-width:200px">
+        <select id="sa-role-f" class="fc" style="width:160px">
+          <option value="all">All Roles</option>
+          <option value="tourist">Tourists</option>
+          <option value="guide">Guides</option>
+          <option value="admin">Admins</option>
+          <option value="super_admin">Super Admins</option>
+        </select>
+        <button class="btn btn-outline btn-sm" onclick="loadSAUsers(document.getElementById('sa-search').value,document.getElementById('sa-role-f').value)">🔄 Refresh</button>
+      </div>
+      <div class="tbl-wrap">
+        <div class="tbl-scroll">
+          <table class="tbl" id="sa-users-tbl">
+            <thead><tr><th>ID</th><th>User</th><th>Role</th><th>Plan</th><th>Status</th><th>Last Seen</th><th>Location</th><th>Joined</th><th>Actions</th></tr></thead>
+            <tbody><tr><td colspan="9" style="text-align:center;padding:32px;color:var(--muted)">Loading...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ALL LOCATIONS -->
+    <div class="admin-panel" id="sa-locs">
+      <div class="admin-panel-head fcb flex-wrap gap-9">
+        <div><h2>📍 All User Locations</h2><p class="muted">See live locations of ALL users (all roles including admins)</p></div>
+        <button class="btn btn-primary btn-sm" onclick="loadSALocations()">📍 Load All Locations</button>
+      </div>
+      <div style="background:var(--red-pale);border:1px solid var(--red);border-radius:var(--r-sm);padding:10px;margin-bottom:16px;font-size:.82rem;color:var(--red)">🔒 Super Admin only — shows ALL users including admins and other super admins.</div>
+      <div id="sa-locs-list"><div style="text-align:center;padding:32px;color:var(--muted)">Click "Load All Locations" to see positions</div></div>
+    </div>
+
+    <!-- CREATE ADMIN -->
+    <div class="admin-panel" id="sa-create-admin">
+      <div class="admin-panel-head"><h2>➕ Create Admin Account</h2><p class="muted">Create new admin accounts directly — no invitation needed</p></div>
+      <div style="background:white;border-radius:var(--r);padding:24px;max-width:500px;box-shadow:var(--sh-sm);border:1px solid var(--light)">
+        <form id="create-admin-form">
+          <div class="fg"><label class="fl">Full Name</label><input type="text" name="aname" class="fc" placeholder="Admin's full name" required></div>
+          <div class="fg"><label class="fl">Email Address</label><input type="email" name="aemail" class="fc" placeholder="admin@rajyatra.in" required></div>
+          <div class="fg"><label class="fl">Password</label><div class="pw-wrap"><input type="password" name="apw" class="fc" placeholder="Min. 8 characters" required><span class="pw-eye">👁️</span></div></div>
+          <div style="background:var(--gold-pale);border:1px solid var(--gold);border-radius:var(--r-sm);padding:11px;margin-bottom:16px;font-size:.82rem;color:#7B6010">⚠️ Share credentials securely. Admin will be able to manage places, guides and regular users.</div>
+          <button type="submit" class="btn btn-primary btn-full">➕ Create Admin Account</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ANNOUNCEMENTS -->
+    <div class="admin-panel" id="sa-announce">
+      <div class="admin-panel-head"><h2>📢 System Announcements</h2><p class="muted">Broadcast messages to all platform users</p></div>
+      <div style="background:white;border-radius:var(--r);padding:24px;max-width:600px;box-shadow:var(--sh-sm);border:1px solid var(--light)">
+        <form id="announce-form">
+          <div class="fg"><label class="fl">Announcement Title</label><input type="text" name="atitle" class="fc" placeholder="e.g. New Feature: Guide Reviews Now Live!" required></div>
+          <div class="fg"><label class="fl">Message</label><textarea name="amsg" class="fc" rows="4" placeholder="Write your announcement message here..." required></textarea></div>
+          <button type="submit" class="btn btn-primary btn-full">📢 Send Announcement</button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

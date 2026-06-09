@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}RajYatra AI — Rajasthan's Smart Tourism Platform{% endblock %}
+{% block content %}
+<div class="page">
+  <!-- HERO -->
+  <section style="min-height:100vh;position:relative;display:flex;align-items:center;background:linear-gradient(155deg,#FAF6EE 0%,#FDF0EA 50%,#FAFAF8 100%);overflow:hidden">
+    <div style="position:absolute;inset:0;opacity:.035;background-image:url('data:image/svg+xml,%3Csvg width=60 height=60 viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolygon points='30,4 56,18 56,46 30,58 4,46 4,18' fill='none' stroke='%23E65A28' stroke-width='1.5'/%3E%3C/svg%3E');background-size:60px 60px;pointer-events:none"></div>
+    <div class="wrap" style="padding-top:var(--nav-h);width:100%">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center;padding:52px 0" class="hero-grid">
+        <div>
+          <div style="display:inline-flex;align-items:center;gap:7px;padding:6px 16px;border-radius:999px;background:rgba(230,90,40,.08);border:1px solid rgba(230,90,40,.18);color:var(--orange);font-size:.82rem;font-weight:600;margin-bottom:20px">🌟 Rajasthan's #1 AI Tourism Platform</div>
+          <h1 style="margin-bottom:18px">Khamma Ghani!<br><span style="color:var(--orange)">Padharo</span> <em style="color:var(--gold);font-style:italic">Mhare Des</em> 🙏</h1>
+          <p style="font-size:1.05rem;color:var(--muted);line-height:1.85;margin-bottom:32px;max-width:480px">Forts, deserts, hidden gems and verified local guides — all powered by AI. Your authentic Rajasthan experience starts here.</p>
+          <div style="display:flex;gap:13px;flex-wrap:wrap;margin-bottom:44px">
+            <a href="/explore" class="btn btn-primary btn-lg">🗺️ Explore Rajasthan</a>
+            <a href="/ai-assistant" class="btn btn-outline btn-lg">🤖 Ask AI Guide</a>
+          </div>
+          <div style="display:flex;gap:28px;padding-top:28px;border-top:1px solid rgba(212,175,55,.2);flex-wrap:wrap">
+            {% for n,l in [("33+","Cities"),("500+","Hidden Gems"),("120+","Verified Guides"),("24/7","AI Support")] %}
+            <div><div style="font-family:var(--f-display);font-size:1.75rem;font-weight:700;color:var(--orange);line-height:1">{{ n }}</div><div style="font-size:.76rem;color:var(--muted);font-weight:500;margin-top:2px">{{ l }}</div></div>
+            {% endfor %}
+          </div>
+        </div>
+        <div style="position:relative;height:520px" class="hero-vis">
+          <img src="https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?w=800&q=80&auto=format&fit=crop" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Mehrangarh_Fort.jpg/800px-Mehrangarh_Fort.jpg'" alt="Mehrangarh Fort" style="position:absolute;right:0;top:0;width:76%;height:420px;object-fit:cover;border-radius:22px;box-shadow:0 20px 60px rgba(26,18,8,.2)">
+          <img src="https://images.unsplash.com/photo-1587135941948-670b381f08ce?w=600&q=80&auto=format&fit=crop" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/City_Palace_Udaipur.jpg/800px-City_Palace_Udaipur.jpg'" alt="Udaipur" style="position:absolute;left:0;bottom:0;width:52%;height:240px;object-fit:cover;border-radius:18px;border:4px solid white;box-shadow:0 16px 48px rgba(26,18,8,.18)">
+          <div style="position:absolute;top:66px;left:-10px;background:white;border-radius:14px;padding:12px 16px;box-shadow:0 8px 28px rgba(26,18,8,.12);display:flex;align-items:center;gap:11px;animation:float 3s ease-in-out infinite">
+            <div style="width:40px;height:40px;background:var(--orange-pale);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0">🤖</div>
+            <div><div style="font-weight:700;font-size:.88rem">AI Guide Active</div><div style="font-size:.73rem;color:var(--muted)">Ask anything!</div></div>
+          </div>
+          <div style="position:absolute;bottom:66px;right:-10px;background:white;border-radius:14px;padding:12px 16px;box-shadow:0 8px 28px rgba(26,18,8,.12);display:flex;align-items:center;gap:11px;animation:float 3s ease-in-out infinite 1.5s">
+            <div style="width:40px;height:40px;background:var(--gold-pale);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0">✅</div>
+            <div><div style="font-weight:700;font-size:.88rem">Guide Booked!</div><div style="font-size:.73rem;color:var(--muted)">Jaisalmer Safari</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <style>@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}@media(max-width:900px){.hero-grid{grid-template-columns:1fr!important}.hero-vis{display:none!important}}</style>
+
+  <!-- CITIES -->
+  <section class="sec" style="background:white">
+    <div class="wrap">
+      <div class="sec-head fade-up"><span class="kicker">🏙️ Mhara Rajasthan</span><h2>Rajasthan Ke Rang — <em style="color:var(--gold)">Choose Your City</em></h2><p>Every city has its own story, color, and flavor. Where do you want to go?</p></div>
+      <div class="g-auto">
+        {% set cities=[("Jaipur","Pink City","🏰","https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?w=600&q=75&auto=format&fit=crop","Hawa Mahal, Amber Fort, Jantar Mantar"),("Jodhpur","Blue City","💙","https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?w=600&q=75&auto=format&fit=crop","Mehrangarh Fort, Umaid Bhawan"),("Udaipur","Lake City","🌊","https://images.unsplash.com/photo-1587135941948-670b381f08ce?w=600&q=75&auto=format&fit=crop","City Palace, Lake Pichola"),("Jaisalmer","Golden City","🏜️","https://images.unsplash.com/photo-1586500036706-41963de24d8b?w=600&q=75&auto=format&fit=crop","Sonar Qila, Thar Desert"),("Pushkar","Holy City","🕌","https://images.unsplash.com/photo-1549880338-65ddcdfd017b?w=600&q=75&auto=format&fit=crop","Brahma Temple, Holy Lake"),("Chittorgarh","Valor City","⚔️","https://images.unsplash.com/photo-1477587458883-47145ed6736c?w=600&q=75&auto=format&fit=crop","Chittorgarh Fort, Vijay Stambha"),("Bikaner","Camel City","🐪","https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=600&q=75&auto=format&fit=crop","Junagarh Fort, Camel Festival"),("Ranthambore","Tiger City","🐯","https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=600&q=75&auto=format&fit=crop","Tiger Safari, Fort Ruins")] %}
+        {% for name,nick,emoji,img,desc in cities %}
+        <a href="/explore?city={{ name }}" class="card card-hov fade-up" style="text-decoration:none">
+          <div style="position:relative;height:155px;overflow:hidden">
+            <img src="{{ img }}" alt="{{ name }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;transition:transform .5s" onmouseover="this.style.transform='scale(1.07)'" onmouseout="this.style.transform='scale(1)'" onerror="this.parentElement.style.background='var(--sand-pale)'">
+            <div style="position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(10,5,0,.65))"></div>
+            <div style="position:absolute;bottom:0;left:0;right:0;padding:12px 14px;color:white"><div style="font-size:1.4rem;line-height:1">{{ emoji }}</div><div style="font-family:var(--f-display);font-weight:700;font-size:1.05rem">{{ name }}</div><div style="font-size:.72rem;opacity:.8">{{ nick }}</div></div>
+          </div>
+          <div class="card-body" style="padding:12px 14px"><p style="font-size:.8rem;color:var(--muted);margin:0">{{ desc }}</p></div>
+        </a>
+        {% endfor %}
+      </div>
+      <div class="tc mt-32 fade-up"><a href="/explore" class="btn btn-outline btn-lg">🗺️ View All Places →</a></div>
+    </div>
+  </section>
+
+  <!-- AI PROMO -->
+  <section class="sec" style="background:var(--off)">
+    <div class="wrap">
+      <div class="fade-up" style="background:linear-gradient(135deg,var(--orange) 0%,#B83A12 45%,var(--gold) 100%);border-radius:26px;padding:52px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;overflow:hidden;position:relative" id="ai-banner">
+        <div style="position:absolute;right:-40px;top:-40px;width:200px;height:200px;background:rgba(255,255,255,.05);border-radius:50%;pointer-events:none"></div>
+        <div style="position:relative;z-index:2;color:white">
+          <span style="font-family:var(--f-accent);font-size:1.05rem;color:#FFD54F;display:block;margin-bottom:12px">🤖 RajYatra AI</span>
+          <h2 style="color:white;font-size:clamp(1.6rem,3vw,2.3rem);margin-bottom:14px;line-height:1.15">Your 24/7 Rajasthan Expert</h2>
+          <p style="color:rgba(255,255,255,.86);line-height:1.85;margin-bottom:26px;font-size:.98rem">Plan trips, find food, learn history, get budget tips — ask anything about Rajasthan in plain English!</p>
+          <a href="/ai-assistant" style="padding:13px 30px;border-radius:999px;background:linear-gradient(135deg,var(--gold),var(--gold-lt));color:var(--ink);font-size:.95rem;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:8px">💬 Chat with AI Guide →</a>
+        </div>
+        <div style="position:relative;z-index:2">
+          <div style="background:rgba(255,255,255,.12);backdrop-filter:blur(18px);border-radius:16px;padding:22px;border:1px solid rgba(255,255,255,.2)">
+            <div style="color:rgba(255,255,255,.52);font-size:.75rem;margin-bottom:16px;font-weight:600;letter-spacing:.5px">💬 SAMPLE CONVERSATION</div>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div style="background:rgba(255,255,255,.16);border-radius:12px 12px 4px 12px;padding:10px 14px;color:white;font-size:.87rem;align-self:flex-end;max-width:85%">"Plan a 2-day Jaisalmer trip for 2 people"</div>
+              <div style="background:rgba(255,255,255,.26);border-radius:12px 12px 12px 4px;padding:10px 14px;color:white;font-size:.86rem;line-height:1.6;align-self:flex-start;max-width:92%"><strong>Day 1:</strong> Morning Jaisalmer Fort walk, afternoon Patwon ki Haveli, evening Sam Dunes camel safari...<br><strong>Day 2:</strong> Sunrise at dunes, Kuldhara village, shopping...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% raw %}<style>@media(max-width:768px){#ai-banner{grid-template-columns:1fr!important}#ai-banner>div:last-child{display:none}}</style>{% endraw %}
+    </div>
+  </section>
+
+  <!-- BECOME GUIDE CTA -->
+  <section class="sec-sm" style="background:white">
+    <div class="wrap">
+      <div style="background:linear-gradient(135deg,var(--cream),var(--gold-pale));border-radius:var(--r-lg);padding:36px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center" class="fade-up">
+        <div>
+          <h3 style="margin-bottom:8px">🎯 Are You a Local Expert?</h3>
+          <p style="color:var(--muted);font-size:.92rem;line-height:1.7">Love showing tourists the real Rajasthan? Apply to become a verified guide on RajYatra. Set your own price, manage your bookings, and earn more!</p>
+        </div>
+        <a href="/become-guide" class="btn btn-gold btn-lg" style="flex-shrink:0">Apply Now →</a>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}
